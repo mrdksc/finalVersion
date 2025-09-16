@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OncoConnect - From slide to options—instantly</title>
+  <link rel="stylesheet" crossorigin href="/assets/index-CTXzz_vg.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>OncoConnect</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active" aria-current="page">Home</a>
+                <a href="analyzer.html" class="nav-link">Analyzer</a>
+                <a href="challenges.html" class="nav-link">Challenges</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">From slide to options—instantly.</h1>
+                    <p class="hero-description">
+                        Upload pathology images to see cancer likelihood, chemo responsiveness, and matched clinical trials—plus collaborate on open challenges.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="analyzer.html" class="btn btn-primary" role="button">
+                            Analyze Pathology
+                        </a>
+                        <a href="challenges.html" class="btn btn-secondary" role="button">
+                            Challenges & Leaderboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works">
+            <div class="container">
+                <h2 class="section-title">How It Works</h2>
+                <div class="timeline">
+                    <div class="timeline-step" data-step="1" tabindex="0" role="button">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Upload</h3>
+                            <p>Upload de-identified pathology images</p>
+                        </div>
+                        <div class="step-tooltip" id="tooltip-1" role="tooltip">
+                            Drag and drop your histopathology slides in JPG, PNG, or TIFF format
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-step" data-step="2" tabindex="0" role="button">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Results</h3>
+                            <p>Get AI-powered analysis insights</p>
+                        </div>
+                        <div class="step-tooltip" id="tooltip-2" role="tooltip">
+                            View cancer likelihood, treatment predictions, and annotated heatmaps
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-step" data-step="3" tabindex="0" role="button">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Trials</h3>
+                            <p>Find matching clinical trials</p>
+                        </div>
+                        <div class="step-tooltip" id="tooltip-3" role="tooltip">
+                            Discover relevant clinical trials based on your analysis results
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-step" data-step="4" tabindex="0" role="button">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Collaborate</h3>
+                            <p>Connect with experts worldwide</p>
+                        </div>
+                        <div class="step-tooltip" id="tooltip-4" role="tooltip">
+                            Join challenges, share insights, and collaborate with pathologists and researchers
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preview Panels -->
+        <section class="preview-panels">
+            <div class="container">
+                <div class="panels-grid">
+                    <!-- Latest Sample Cases -->
+                    <div class="panel">
+                        <h2 class="panel-title">Latest Sample Cases</h2>
+                        <div class="cases-grid">
+                            <div class="case-card" tabindex="0">
+                                <div class="case-thumbnail"></div>
+                                <div class="case-info">
+                                    <h3>Breast Carcinoma WSI</h3>
+                                    <div class="confidence-score">
+                                        <span class="score-label">Confidence:</span>
+                                        <span class="score-value high">94.2%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="case-card" tabindex="0">
+                                <div class="case-thumbnail"></div>
+                                <div class="case-info">
+                                    <h3>Prostate Adenocarcinoma</h3>
+                                    <div class="confidence-score">
+                                        <span class="score-label">Confidence:</span>
+                                        <span class="score-value high">89.7%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="case-card" tabindex="0">
+                                <div class="case-thumbnail"></div>
+                                <div class="case-info">
+                                    <h3>Lung Nodule Analysis</h3>
+                                    <div class="confidence-score">
+                                        <span class="score-label">Confidence:</span>
+                                        <span class="score-value medium">76.8%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="case-card" tabindex="0">
+                                <div class="case-thumbnail"></div>
+                                <div class="case-info">
+                                    <h3>Colon Polyp Classification</h3>
+                                    <div class="confidence-score">
+                                        <span class="score-label">Confidence:</span>
+                                        <span class="score-value high">91.5%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top Solvers -->
+                    <div class="panel">
+                        <h2 class="panel-title">Top Solvers</h2>
+                        <div class="solvers-list">
+                            <div class="solver-card" tabindex="0">
+                                <div class="solver-rank">1</div>
+                                <div class="solver-avatar"></div>
+                                <div class="solver-info">
+                                    <h3>Dr. Sarah Chen</h3>
+                                    <div class="solver-stats">
+                                        <span class="solved-count">50 solved</span>
+                                    </div>
+                                    <div class="expertise-tags">
+                                        <span class="tag">Breast</span>
+                                        <span class="tag">Deep Learning</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="solver-card" tabindex="0">
+                                <div class="solver-rank">2</div>
+                                <div class="solver-avatar"></div>
+                                <div class="solver-info">
+                                    <h3>Dr. Michael Torres</h3>
+                                    <div class="solver-stats">
+                                        <span class="solved-count">45 solved</span>
+                                    </div>
+                                    <div class="expertise-tags">
+                                        <span class="tag">Prostate</span>
+                                        <span class="tag">Computer Vision</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="solver-card" tabindex="0">
+                                <div class="solver-rank">3</div>
+                                <div class="solver-avatar"></div>
+                                <div class="solver-info">
+                                    <h3>Dr. Emily Rodriguez</h3>
+                                    <div class="solver-stats">
+                                        <span class="solved-count">41 solved</span>
+                                    </div>
+                                    <div class="expertise-tags">
+                                        <span class="tag">Segmentation</span>
+                                        <span class="tag">Lung</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="challenges.html" class="view-all-link">View Full Leaderboard →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="disclaimer">
+                <strong>Important:</strong> For research/education only. Not a medical device or medical advice.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="home.js"></script>
+</body>
+</html>

@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenge Details - OncoConnect</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="challenges.css">
+    <style>
+        .challenge-detail-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
+            padding: 20px 0;
+        }
+        
+        .challenge-detail-header {
+            background: linear-gradient(135deg, #3B82F6, #1D4ED8);
+            color: white;
+            padding: 40px 0;
+            margin-bottom: 40px;
+        }
+        
+        .challenge-detail-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Compact Header Styles */
+        .challenge-header-compact {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 24px;
+            padding: 24px;
+        }
+        
+        .challenge-header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+        
+        .challenge-title-section {
+            flex: 1;
+        }
+        
+        .challenge-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1F2937;
+            margin: 0 0 12px 0;
+        }
+        
+        .challenge-meta {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .challenge-tag, .challenge-difficulty {
+            background: #E0F2FE;
+            color: #0369A1;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .challenge-prize {
+            background: #FEF3C7;
+            color: #92400E;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .challenge-actions-compact {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .challenge-hero {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .challenge-info {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .challenge-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .challenge-stats {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .challenge-actions-panel {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .challenge-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1F2937;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+        
+        .challenge-meta {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        
+        .challenge-tag {
+            background: #EEF2FF;
+            color: #1D4ED8;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .challenge-difficulty {
+            background: #FEF3C7;
+            color: #92400E;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .challenge-description {
+            font-size: 18px;
+            color: #6B7280;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+        
+        .challenge-sections {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+        
+        .challenge-main {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        
+        .challenge-section {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1F2937;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .section-icon {
+            width: 24px;
+            height: 24px;
+            color: #3B82F6;
+        }
+        
+        .theme-content {
+            background: linear-gradient(135deg, #F0F9FF, #E0F2FE);
+            border: 2px solid #3B82F6;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        
+        .theme-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1D4ED8;
+            margin-bottom: 12px;
+        }
+        
+        .theme-description {
+            color: #374151;
+            line-height: 1.6;
+        }
+        
+        .requirements-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .requirements-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #F3F4F6;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .requirements-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .requirement-icon {
+            width: 20px;
+            height: 20px;
+            color: #10B981;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .dataset-card {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+        
+        .dataset-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .dataset-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1F2937;
+        }
+        
+        .dataset-size {
+            background: #E0F2FE;
+            color: #0369A1;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .dataset-description {
+            color: #6B7280;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        
+        .dataset-download {
+            background: #3B82F6;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .dataset-download:hover {
+            background: #2563EB;
+        }
+        
+        .timeline-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid #F3F4F6;
+        }
+        
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+        
+        .timeline-date {
+            background: #3B82F6;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            height: fit-content;
+        }
+        
+        .timeline-content {
+            flex: 1;
+        }
+        
+        .timeline-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1F2937;
+            margin-bottom: 4px;
+        }
+        
+        .timeline-description {
+            color: #6B7280;
+            font-size: 14px;
+        }
+        
+        .prize-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .prize-card {
+            background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+            border: 2px solid #F59E0B;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .prize-position {
+            font-size: 14px;
+            font-weight: 600;
+            color: #92400E;
+            margin-bottom: 8px;
+        }
+        
+        .prize-amount {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1F2937;
+            margin-bottom: 8px;
+        }
+        
+        .prize-perks {
+            font-size: 12px;
+            color: #6B7280;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 16px;
+            background: #F8FAFC;
+            border-radius: 8px;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1F2937;
+            margin-bottom: 4px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #6B7280;
+            font-weight: 500;
+        }
+        
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .btn-enroll {
+            background: #10B981;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-enroll:hover {
+            background: #059669;
+        }
+        
+        .btn-enroll.enrolled {
+            background: #6B7280;
+            cursor: not-allowed;
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #3B82F6;
+            border: 2px solid #3B82F6;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #3B82F6;
+            color: white;
+        }
+        
+        .back-button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            transition: opacity 0.2s ease;
+        }
+        
+        .back-button:hover {
+            opacity: 0.8;
+        }
+        
+        /* Single Comprehensive Card Styles */
+        .challenge-comprehensive-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 32px;
+            width: 100%;
+        }
+        
+        .card-section {
+            border-bottom: 1px solid #E5E7EB;
+            padding: 32px;
+        }
+        
+        .card-section:last-child {
+            border-bottom: none;
+        }
+        
+        .card-section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #1F2937;
+            margin: 0 0 24px 0;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #3B82F6;
+        }
+        
+        .card-section-content {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        
+        .content-group {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        
+        .content-group h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1F2937;
+            margin: 0 0 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .content-group h3::before {
+            content: "▶";
+            color: #3B82F6;
+            font-size: 12px;
+        }
+        
+        .content-group p {
+            color: #6B7280;
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        /* New detailed sections styles */
+        .objectives-list, .skills-list, .criteria-list, .resource-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .objectives-list li, .skills-list li, .criteria-list li, .resource-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #F3F4F6;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .objectives-list li:last-child, .skills-list li:last-child, .criteria-list li:last-child, .resource-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .objectives-list li::before, .skills-list li::before, .criteria-list li::before, .resource-list li::before {
+            content: "•";
+            color: #3B82F6;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .requirements-grid, .evaluation-criteria, .resources-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        
+        .requirement-category, .criteria-category, .resource-category {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        
+        .requirement-category h3, .criteria-category h3, .resource-category h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1F2937;
+            margin: 0 0 16px 0;
+        }
+        
+        .dataset-card {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+        
+        .dataset-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .dataset-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1F2937;
+        }
+        
+        .dataset-meta {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        .dataset-size, .dataset-format {
+            background: #E0F2FE;
+            color: #0369A1;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .dataset-description {
+            color: #6B7280;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        
+        .dataset-columns {
+            background: #F1F5F9;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .dataset-columns h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1F2937;
+            margin: 0 0 8px 0;
+        }
+        
+        .dataset-columns ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .dataset-columns li {
+            font-size: 12px;
+            color: #6B7280;
+            padding: 2px 0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .dataset-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .dataset-info-item {
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 8px 12px;
+        }
+        
+        .dataset-info-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #6B7280;
+            margin-bottom: 4px;
+        }
+        
+        .dataset-info-value {
+            font-size: 14px;
+            color: #1F2937;
+        }
+        
+        .prize-card {
+            background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+            border: 2px solid #F59E0B;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        
+        .prize-position {
+            font-size: 14px;
+            font-weight: 600;
+            color: #92400E;
+            margin-bottom: 8px;
+        }
+        
+        .prize-amount {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1F2937;
+            margin-bottom: 12px;
+        }
+        
+        .prize-perks {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .prize-perks li {
+            font-size: 12px;
+            color: #6B7280;
+            padding: 2px 0;
+        }
+        
+        .prize-additional {
+            font-size: 12px;
+            color: #92400E;
+            font-style: italic;
+            margin-top: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .challenge-header-compact {
+                margin: 0 -16px 24px -16px;
+                border-radius: 0;
+                padding: 20px 16px;
+            }
+            
+            .challenge-header-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+            
+            .challenge-title {
+                font-size: 24px;
+            }
+            
+            .challenge-actions-compact {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            
+            .challenge-comprehensive-card {
+                margin: 0 -16px 32px -16px;
+                border-radius: 0;
+            }
+            
+            .card-section {
+                padding: 20px 16px;
+            }
+            
+            .card-section-title {
+                font-size: 18px;
+                margin-bottom: 16px;
+            }
+            
+            .card-section-content {
+                gap: 16px;
+            }
+            
+            .content-group {
+                padding: 16px;
+            }
+            
+            .requirements-grid, .evaluation-criteria, .resources-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dataset-info {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .challenge-hero {
+                grid-template-columns: 1fr;
+            }
+            
+            .challenge-sections {
+                grid-template-columns: 1fr;
+            }
+            
+            .challenge-title {
+                font-size: 24px;
+            }
+            
+            .challenge-detail-content {
+                padding: 0 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="newlogo.webp" alt="OncoConnect" class="logo-icon">
+                <div class="logo-text">
+                    <h1>OncoConnect</h1>
+                    <span class="subtitle">AI-Powered Pathology</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="analyzer.html" class="nav-link">Analyzer</a>
+                <a href="challenges.html" class="nav-link active">Challenges</a>
+            </div>
+            <div class="nav-actions" id="navActions">
+                <!-- Auth UI will be populated here -->
+            </div>
+        </div>
+    </nav>
+
+    <div class="challenge-detail-container">
+        <div class="challenge-detail-header">
+            <div class="challenge-detail-content">
+                <button class="back-button" onclick="goBack()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 12H5M12 19L5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Back to Challenges
+                </button>
+                <!-- Compact Header -->
+                <div class="challenge-header-compact">
+                    <div class="challenge-header-content">
+                        <div class="challenge-title-section">
+                            <h1 class="challenge-title" id="challengeTitle">Challenge Title</h1>
+                            <div class="challenge-meta">
+                                <span class="challenge-tag" id="challengeTag">Machine Learning</span>
+                                <span class="challenge-difficulty" id="challengeDifficulty">Expert</span>
+                                <span class="challenge-prize" id="prizeAmount">₹0</span>
+                            </div>
+                        </div>
+                        <div class="challenge-actions-compact">
+                            <button class="btn btn-primary" id="enrollButton" onclick="enrollInChallenge()">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 6V12L16 14M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" fill="currentColor"/>
+                                </svg>
+                                Enroll Now
+                            </button>
+                            <button class="btn btn-outline" onclick="shareChallenge()">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M8.684 13.342C8.886 12.938 9 12.482 9 12C9 11.518 8.886 11.062 8.684 10.658M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" fill="currentColor"/>
+                                </svg>
+                                Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="challenge-detail-content">
+            <div class="challenge-sections">
+                <div class="challenge-main">
+                    <!-- Single Comprehensive Challenge Card -->
+                    <div class="challenge-comprehensive-card">
+                        <!-- Problem Statement -->
+                        <div class="card-section">
+                            <h2 class="card-section-title">
+                                <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z" fill="currentColor"/>
+                                </svg>
+                                Problem Statement & Objectives
+                            </h2>
+                            <div class="card-section-content">
+                                <div class="content-group">
+                                    <h3>Challenge Background</h3>
+                                    <p id="problemBackground">Loading...</p>
+                                </div>
+                                
+                                <div class="content-group">
+                                    <h3>Key Objectives</h3>
+                                    <ul class="objectives-list" id="objectivesList">
+                                        <!-- Objectives will be loaded here -->
+                                    </ul>
+                                </div>
+                                
+                                <div class="content-group">
+                                    <h3>Expected Impact</h3>
+                                    <p id="expectedImpact">Loading...</p>
+                                </div>
+                                
+                                <div class="content-group">
+                                    <h3>Target Audience</h3>
+                                    <p id="targetAudience">Loading...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Technical Requirements -->
+                        <div class="card-section">
+                            <h2 class="card-section-title">
+                                <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" fill="currentColor"/>
+                                </svg>
+                                Technical Requirements & Skills
+                            </h2>
+                            <div class="card-section-content">
+                                <div class="content-group">
+                                    <h3>Data Science Skills</h3>
+                                    <ul class="skills-list" id="dataScienceSkills">
+                                        <!-- Skills will be loaded here -->
+                                    </ul>
+                                </div>
+                                
+                                <div class="content-group">
+                                    <h3>Domain Knowledge</h3>
+                                    <ul class="skills-list" id="domainKnowledge">
+                                        <!-- Skills will be loaded here -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Evaluation Criteria -->
+                        <div class="card-section">
+                            <h2 class="card-section-title">
+                                <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" fill="currentColor"/>
+                                </svg>
+                                Evaluation Criteria
+                            </h2>
+                            <div class="card-section-content">
+                                <div class="content-group">
+                                    <h3>Primary Criteria (Weighted)</h3>
+                                    <ul class="criteria-list" id="primaryCriteria">
+                                        <!-- Primary criteria will be loaded here -->
+                                    </ul>
+                                </div>
+                                
+                                <div class="content-group">
+                                    <h3>Secondary Criteria</h3>
+                                    <ul class="criteria-list" id="secondaryCriteria">
+                                        <!-- Secondary criteria will be loaded here -->
+                                    </ul>
+                                </div>
+                                
+                                <div class="content-group">
+                                    <h3>Bonus Points</h3>
+                                    <ul class="criteria-list" id="bonusCriteria">
+                                        <!-- Bonus criteria will be loaded here -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Resources & Support -->
+                        <div class="card-section">
+                            <h2 class="card-section-title">
+                                <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="currentColor"/>
+                                    <path d="M2 17L12 22L22 17" fill="currentColor"/>
+                                    <path d="M2 12L12 17L22 12" fill="currentColor"/>
+                                </svg>
+                                Resources & Support
+                            </h2>
+                            <div class="card-section-content">
+                                <div class="content-group">
+                                    <h3>Documentation</h3>
+                                    <ul class="resource-list" id="documentationList">
+                                        <!-- Documentation will be loaded here -->
+                                    </ul>
+                                </div>
+                                
+                                <div class="content-group">
+                                    <h3>Tools & Infrastructure</h3>
+                                    <ul class="resource-list" id="toolsList">
+                                        <!-- Tools will be loaded here -->
+                                    </ul>
+                                </div>
+                                
+                                <div class="content-group">
+                                    <h3>Mentorship & Support</h3>
+                                    <ul class="resource-list" id="mentorshipList">
+                                        <!-- Mentorship will be loaded here -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submission Requirements -->
+                        <div class="card-section">
+                            <h2 class="card-section-title">
+                                <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" fill="currentColor"/>
+                                </svg>
+                                Submission Requirements
+                            </h2>
+                            <div class="card-section-content">
+                                <ul class="requirements-list" id="requirementsList">
+                                    <!-- Requirements will be loaded here -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Available Datasets -->
+                        <div class="card-section">
+                            <h2 class="card-section-title">
+                                <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 7V4C4 3.44772 4.44772 3 5 3H19C19.5523 3 20 3.44772 20 4V7M4 7H20M4 7V20C4 20.5523 4.44772 21 5 21H19C19.5523 21 20 20.5523 20 20V7M8 11H16M8 15H12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                Available Datasets
+                            </h2>
+                            <div class="card-section-content">
+                                <div class="datasets-list" id="datasetsList">
+                                    <!-- Datasets will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Challenge Timeline -->
+                        <div class="card-section">
+                            <h2 class="card-section-title">
+                                <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 8V12L15 15M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" fill="currentColor"/>
+                                </svg>
+                                Challenge Timeline
+                            </h2>
+                            <div class="card-section-content">
+                                <div class="timeline-list" id="timelineList">
+                                    <!-- Timeline will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Prizes & Recognition -->
+                        <div class="card-section">
+                            <h2 class="card-section-title">
+                                <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2L15.09 8.26L22 9L17 14L18.18 21L12 17.77L5.82 21L7 14L2 9L8.91 8.26L12 2Z" fill="currentColor"/>
+                                </svg>
+                                Prizes & Recognition
+                            </h2>
+                            <div class="card-section-content">
+                                <div class="prizes-list" id="prizesList">
+                                    <!-- Prizes will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Sign In Required</h2>
+                <button class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Please sign in to access this feature.</p>
+                <div class="modal-actions">
+                    <a href="login.html" class="btn btn-primary">Sign In</a>
+                    <button class="btn btn-secondary" id="demoLoginBtn">Login as Demo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script src="challenges.js"></script>
+    <script src="auth-ui.js"></script>
+    <script src="chatbot-helper.js"></script>
+    <script>
+        // Challenge detail page functionality
+        let currentChallenge = null;
+
+        // Load challenge data from URL parameter
+        function loadChallengeData() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const challengeId = urlParams.get('id');
+            
+            if (!challengeId) {
+                window.location.href = 'challenges.html';
+                return;
+            }
+
+            // Get challenge data
+            const challenges = window.oncoConnect.data.challenges;
+            currentChallenge = challenges.find(c => c.id === challengeId);
+            
+            if (!currentChallenge) {
+                window.location.href = 'challenges.html';
+                return;
+            }
+
+            // Populate challenge details
+            populateChallengeDetails();
+        }
+
+        function populateChallengeDetails() {
+            // Basic info
+            document.getElementById('challengeTitle').textContent = currentChallenge.title;
+            document.getElementById('challengeDifficulty').textContent = currentChallenge.difficulty;
+            document.getElementById('challengeTag').textContent = currentChallenge.category || 'Machine Learning';
+            document.getElementById('prizeAmount').textContent = currentChallenge.prizeAmount || '₹50,000';
+
+            // Problem Statement
+            if (currentChallenge.problemStatement) {
+                document.getElementById('problemBackground').textContent = currentChallenge.problemStatement.background;
+                document.getElementById('expectedImpact').textContent = currentChallenge.problemStatement.impact;
+                document.getElementById('targetAudience').textContent = currentChallenge.problemStatement.targetAudience;
+                
+                const objectivesList = document.getElementById('objectivesList');
+                objectivesList.innerHTML = currentChallenge.problemStatement.objectives.map(obj => `<li>${obj}</li>`).join('');
+            }
+
+            // Technical Requirements
+            if (currentChallenge.technicalRequirements) {
+                const dataScienceSkills = document.getElementById('dataScienceSkills');
+                dataScienceSkills.innerHTML = currentChallenge.technicalRequirements.dataScience.map(skill => `<li>${skill}</li>`).join('');
+                
+                const domainKnowledge = document.getElementById('domainKnowledge');
+                domainKnowledge.innerHTML = currentChallenge.technicalRequirements.domainKnowledge.map(knowledge => `<li>${knowledge}</li>`).join('');
+            }
+
+            // Evaluation Criteria
+            if (currentChallenge.evaluationCriteria) {
+                const primaryCriteria = document.getElementById('primaryCriteria');
+                primaryCriteria.innerHTML = currentChallenge.evaluationCriteria.primary.map(criteria => `<li>${criteria}</li>`).join('');
+                
+                const secondaryCriteria = document.getElementById('secondaryCriteria');
+                secondaryCriteria.innerHTML = currentChallenge.evaluationCriteria.secondary.map(criteria => `<li>${criteria}</li>`).join('');
+                
+                const bonusCriteria = document.getElementById('bonusCriteria');
+                bonusCriteria.innerHTML = currentChallenge.evaluationCriteria.bonus.map(criteria => `<li>${criteria}</li>`).join('');
+            }
+
+            // Resources & Support
+            if (currentChallenge.resources) {
+                const documentationList = document.getElementById('documentationList');
+                documentationList.innerHTML = currentChallenge.resources.documentation.map(doc => `<li>${doc}</li>`).join('');
+                
+                const toolsList = document.getElementById('toolsList');
+                toolsList.innerHTML = currentChallenge.resources.tools.map(tool => `<li>${tool}</li>`).join('');
+                
+                const mentorshipList = document.getElementById('mentorshipList');
+                mentorshipList.innerHTML = currentChallenge.resources.mentorship.map(mentor => `<li>${mentor}</li>`).join('');
+            }
+
+            // Requirements
+            const requirements = currentChallenge.requirements || [
+                'Submit a working prototype or solution',
+                'Provide detailed documentation',
+                'Include performance metrics and evaluation',
+                'Submit source code and datasets used',
+                'Create a presentation video (max 5 minutes)'
+            ];
+            
+            const requirementsList = document.getElementById('requirementsList');
+            requirementsList.innerHTML = requirements.map(req => `
+                <li>
+                    <svg class="requirement-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" fill="currentColor"/>
+                    </svg>
+                    <span>${req}</span>
+                </li>
+            `).join('');
+
+            // Enhanced Datasets
+            const datasets = currentChallenge.datasets || [
+                {
+                    title: 'Training Dataset',
+                    size: '2.5GB',
+                    format: 'CSV',
+                    description: 'High-resolution pathology images with annotations for model training',
+                    downloadUrl: '#'
+                }
+            ];
+
+            const datasetsList = document.getElementById('datasetsList');
+            datasetsList.innerHTML = datasets.map(dataset => `
+                <div class="dataset-card">
+                    <div class="dataset-header">
+                        <div class="dataset-title">${dataset.title}</div>
+                        <div class="dataset-meta">
+                            <span class="dataset-size">${dataset.size}</span>
+                            ${dataset.format ? `<span class="dataset-format">${dataset.format}</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="dataset-description">${dataset.description}</div>
+                    ${dataset.columns ? `
+                        <div class="dataset-columns">
+                            <h4>Data Schema:</h4>
+                            <ul>
+                                ${dataset.columns.map(col => `<li>${col}</li>`).join('')}
+                            </ul>
+                        </div>
+                    ` : ''}
+                    ${dataset.sampleData || dataset.dataQuality ? `
+                        <div class="dataset-info">
+                            ${dataset.sampleData ? `
+                                <div class="dataset-info-item">
+                                    <div class="dataset-info-label">Sample Data</div>
+                                    <div class="dataset-info-value">${dataset.sampleData}</div>
+                                </div>
+                            ` : ''}
+                            ${dataset.dataQuality ? `
+                                <div class="dataset-info-item">
+                                    <div class="dataset-info-label">Data Quality</div>
+                                    <div class="dataset-info-value">${dataset.dataQuality}</div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    ` : ''}
+                    <button class="dataset-download" onclick="downloadDataset('${dataset.title}')">Download Dataset</button>
+                </div>
+            `).join('');
+
+            // Enhanced Timeline
+            const timeline = currentChallenge.timeline || [
+                {
+                    date: 'Dec 20, 2024',
+                    title: 'Challenge Launch',
+                    description: 'Challenge officially begins, datasets available for download',
+                    deliverables: 'Data access, initial exploration, team formation'
+                }
+            ];
+
+            const timelineList = document.getElementById('timelineList');
+            timelineList.innerHTML = timeline.map(item => `
+                <div class="timeline-item">
+                    <div class="timeline-date">${item.date}</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">${item.title}</div>
+                        <div class="timeline-description">${item.description}</div>
+                        ${item.deliverables ? `<div class="timeline-deliverables"><strong>Deliverables:</strong> ${item.deliverables}</div>` : ''}
+                    </div>
+                </div>
+            `).join('');
+
+            // Enhanced Prizes
+            const prizes = currentChallenge.prizes || [
+                {
+                    position: '1st Place',
+                    amount: '₹25,000',
+                    perks: ['Mentorship + Certificate'],
+                    additional: ''
+                }
+            ];
+
+            const prizesList = document.getElementById('prizesList');
+            prizesList.innerHTML = prizes.map(prize => `
+                <div class="prize-card">
+                    <div class="prize-position">${prize.position}</div>
+                    <div class="prize-amount">${prize.amount}</div>
+                    <ul class="prize-perks">
+                        ${prize.perks.map(perk => `<li>${perk}</li>`).join('')}
+                    </ul>
+                    ${prize.additional ? `<div class="prize-additional">${prize.additional}</div>` : ''}
+                </div>
+            `).join('');
+
+            // Update enroll button
+            const enrollButton = document.getElementById('enrollButton');
+            if (currentChallenge.enrolled) {
+                enrollButton.textContent = 'Enrolled ✓';
+                enrollButton.classList.add('enrolled');
+                enrollButton.disabled = true;
+            } else {
+                enrollButton.textContent = 'Enroll Now';
+                enrollButton.classList.remove('enrolled');
+                enrollButton.disabled = false;
+            }
+        }
+
+        function goBack() {
+            window.location.href = 'challenges.html';
+        }
+        
+        function enrollInChallenge() {
+            if (typeof requireAuth === 'function') {
+                requireAuth(() => {
+                    // Update participant count
+                    if (typeof updateParticipantCount === 'function') {
+                        updateParticipantCount(currentChallenge.id);
+                    }
+                    
+                    // Show success message
+                    if (typeof showToast === 'function') {
+                        showToast('Successfully enrolled in challenge!', 'success');
+                    }
+                    
+                    // Update button state
+                    const enrollButton = document.getElementById('enrollButton');
+                    enrollButton.textContent = 'Enrolled ✓';
+                    enrollButton.classList.add('enrolled');
+                    enrollButton.disabled = true;
+                });
+            } else {
+                // Fallback if auth not available
+                alert('Successfully enrolled in challenge!');
+                const enrollButton = document.getElementById('enrollButton');
+                enrollButton.textContent = 'Enrolled ✓';
+                enrollButton.classList.add('enrolled');
+                enrollButton.disabled = true;
+            }
+        }
+
+        function downloadDataset(datasetName) {
+            window.oncoConnect.showToast(`Downloading ${datasetName}...`, 'info');
+            // In a real implementation, this would trigger the actual download
+        }
+
+        function openConnectModal() {
+            requireAuth(() => {
+                // Open connect modal functionality
+                window.oncoConnect.showToast('Connect modal opened!', 'info');
+            });
+        }
+
+        function shareChallenge() {
+            if (navigator.share) {
+                navigator.share({
+                    title: currentChallenge.title,
+                    text: `Check out this challenge: ${currentChallenge.title}`,
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    window.oncoConnect.showToast('Challenge link copied to clipboard!', 'success');
+                });
+            }
+        }
+
+        // Enroll button handler
+        document.getElementById('enrollButton').addEventListener('click', function() {
+            requireAuth(() => {
+                if (currentChallenge.enrolled) {
+                    window.oncoConnect.showToast('You are already enrolled in this challenge!', 'info');
+                    return;
+                }
+
+                // Toggle enrollment
+                currentChallenge.enrolled = !currentChallenge.enrolled;
+                
+                // Save to localStorage
+                const challenges = window.oncoConnect.data.challenges;
+                const challengeIndex = challenges.findIndex(c => c.id === currentChallenge.id);
+                if (challengeIndex !== -1) {
+                    challenges[challengeIndex].enrolled = currentChallenge.enrolled;
+                    window.oncoConnect.saveData('challenges', challenges);
+                }
+
+                // Update UI
+                populateChallengeDetails();
+                
+                // Show success message
+                window.oncoConnect.showToast('Successfully enrolled in challenge!', 'success');
+            });
+        });
+
+        // Load challenge data when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadChallengeData();
+        });
+    </script>
+</body>
+</html>

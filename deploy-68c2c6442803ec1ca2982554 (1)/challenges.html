@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenges & Leaderboard - Agilisium Co-Lab</title>
+    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="challenges.css?v=2">
+</head>
+<body>
+    <nav class="navbar site-nav nav--solid">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" class="logo-link">
+                    <img src="newlogo.webp" alt="Agilisium Co-Lab" class="logo-icon">
+                    <div class="logo-text">
+                        <h1>Agilisium</h1>
+                        <p class="subtitle">Co-Lab</p>
+                    </div>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="analyzer.html" class="nav-link">Analyzer</a>
+                <a href="challenges.html" class="nav-link active" aria-current="page">Challenges</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-outline">Log in</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="challenges-main">
+        <div class="challenges-header">
+            <div class="container">
+                <h1>Research Challenges & Collaboration</h1>
+                <p>Join pathology challenges, compete with peers, and advance cancer research together.</p>
+            </div>
+        </div>
+        <div class="container">
+
+            <div class="challenges-layout">
+                <!-- Left Column: Challenges -->
+                <div class="challenges-column">
+                    <div class="challenges-controls">
+                        <h2>Active Challenges</h2>
+                        <div class="filter-controls">
+                            <button class="filter-toggle" id="enrollmentFilter" aria-pressed="false">
+                                Show My Enrollments Only
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="challenges-grid" id="challengesGrid">
+                        <!-- Challenges will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Right Column: Leaderboard -->
+                <div class="leaderboard-column">
+                    <div class="leaderboard-section">
+                        <h2>Global Leaderboard</h2>
+                        <div class="leaderboard-table">
+                            <div class="table-header">
+                                <div class="rank-col">Rank</div>
+                                <div class="name-col">Name</div>
+                                <div class="expertise-col">Domain</div>
+                                <div class="solved-col">Solved</div>
+                            </div>
+                            <div class="table-body" id="leaderboardBody">
+                                <!-- Leaderboard entries will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Connect Modal -->
+    <div class="modal" id="connectModal" role="dialog" aria-labelledby="connectModalTitle" aria-hidden="true">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2 id="connectModalTitle">Find Collaborators</h2>
+                <button class="modal-close" id="closeConnectModal" aria-label="Close modal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="challenge-info" id="selectedChallengeInfo">
+                    <!-- Challenge info will be populated by JavaScript -->
+                </div>
+                
+                <h3>Suggested Collaborators</h3>
+                <div class="collaborators-grid" id="collaboratorsGrid">
+                    <!-- Collaborators will be populated by JavaScript -->
+                </div>
+
+                <div class="message-section">
+                    <h3>Send Connection Request</h3>
+                    <form id="connectForm">
+                        <div class="form-group">
+                            <label for="recipientSelect">To:</label>
+                            <select id="recipientSelect" required>
+                                <option value="">Select a collaborator</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="connectionMessage">Message:</label>
+                            <textarea id="connectionMessage" required placeholder="Hi there! I'm enrolling in this challenge..."></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="cancelConnect">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Send Request</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Drawer -->
+    <div class="drawer" id="profileDrawer" role="dialog" aria-labelledby="drawerTitle" aria-hidden="true">
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <h2 id="drawerTitle">Profile</h2>
+                <button class="drawer-close" id="closeDrawer" aria-label="Close profile">×</button>
+            </div>
+            <div class="drawer-body" id="drawerBody">
+                <!-- Profile content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+    <!-- Challenge Detail Modal -->
+    <div id="challengeDetailModal" class="challenge-modal" style="display: none;">
+        <div class="challenge-modal-overlay" onclick="closeChallengeDetailModal()"></div>
+        <div class="challenge-modal-content">
+            <div class="challenge-modal-header">
+                <div class="challenge-header-info">
+                    <div class="challenge-logo">
+                        <img id="modalChallengeLogo" src="newlogo.webp" alt="Challenge Logo">
+                    </div>
+                    <div class="challenge-title-section">
+                        <h2 id="modalChallengeTitle">Challenge Title</h2>
+                        <div class="challenge-organizer" id="modalChallengeOrganizer">Organizer</div>
+                        <div class="challenge-meta-row">
+                            <span class="challenge-location" id="modalChallengeLocation">Online</span>
+                            <span class="challenge-updated" id="modalChallengeUpdated">Updated On: Sep 8, 2025</span>
+                        </div>
+                        <div class="highlight-badge" id="modalHighlightBadge">Grab Pre-Placement Interviews & Cash prizes worth ₹20,00,000</div>
+                        <div class="challenge-tags" id="modalChallengeTags">
+                            <!-- Tags will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+                <div class="challenge-header-actions">
+                    <button class="btn btn-primary" id="modalRegisterButton">Register</button>
+                    <button class="modal-close" onclick="closeChallengeDetailModal()" aria-label="Close modal">&times;</button>
+                </div>
+            </div>
+
+            <div class="challenge-modal-body">
+                <!-- Quick Facts Row -->
+                <div class="quick-facts-row">
+                    <div class="fact-tile">
+                        <div class="fact-label">Price</div>
+                        <div class="fact-value" id="modalPrice">Free</div>
+                    </div>
+                    <div class="fact-tile">
+                        <div class="fact-label">Registered</div>
+                        <div class="fact-value" id="modalRegistered">1,90,520</div>
+                    </div>
+                    <div class="fact-tile">
+                        <div class="fact-label">Registration Deadline</div>
+                        <div class="fact-value">
+                            <span class="days-left-pill" id="modalDaysLeft">12 days left</span>
+                            <div class="deadline-date" id="modalDeadlineDate">Aug 25, 2025</div>
+                        </div>
+                    </div>
+                    <div class="fact-tile">
+                        <div class="fact-label">Impressions</div>
+                        <div class="fact-value" id="modalImpressions">95,87,784</div>
+                    </div>
+                    <div class="fact-tile">
+                        <div class="fact-label">Participation</div>
+                        <div class="fact-value" id="modalParticipation">Individual</div>
+                    </div>
+                </div>
+
+                <!-- Eligibility Card -->
+                <div class="challenge-card">
+                    <h3 class="card-title">Eligibility</h3>
+                    <div class="eligibility-pills" id="modalEligibilityPills">
+                        <!-- Eligibility pills will be loaded here -->
+                    </div>
+                    <div class="eligibility-details" id="modalEligibilityDetails">
+                        <!-- Eligibility details will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Stages and Timelines -->
+                <div class="challenge-card">
+                    <h3 class="card-title">Stages and Timelines</h3>
+                    <div class="timeline" id="modalTimeline">
+                        <!-- Timeline will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- About Card -->
+                <div class="challenge-card">
+                    <h3 class="card-title">All that you need to know</h3>
+                    <div class="about-content" id="modalAboutContent">
+                        <!-- About content will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Important Dates -->
+                <div class="challenge-card">
+                    <h3 class="card-title">Important dates & deadlines</h3>
+                    <div class="important-dates" id="modalImportantDates">
+                        <!-- Important dates will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Rewards & Prizes -->
+                <div class="challenge-card">
+                    <h3 class="card-title">What's at stake — Rewards & Prizes</h3>
+                    <div class="rewards-banner">
+                        <span class="rewards-badge">Grab Pre-Placement Interviews</span>
+                    </div>
+                    <div class="prizes-grid" id="modalPrizes">
+                        <!-- Prizes will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sticky Action Bar -->
+            <div class="challenge-modal-footer">
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="modalEnrollButton">Register</button>
+                    <button class="btn btn-secondary" id="modalConnectButton">Connect</button>
+                    <button class="btn btn-outline" onclick="shareChallenge()">Share</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Sign In Required</h2>
+                <button class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Please sign in to access this feature.</p>
+                <div class="modal-actions">
+                    <a href="login.html" class="btn btn-primary">Sign In</a>
+                    <button class="btn btn-secondary" id="demoLoginBtn">Login as Demo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script src="challenges.js"></script>
+    <script src="auth-ui.js"></script>
+    <script src="chatbot-helper.js"></script>
+</body>
+</html>
